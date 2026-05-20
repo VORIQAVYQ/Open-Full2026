@@ -1,45 +1,74 @@
-# [Project name]
+# AK P-PRO™
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+نظام تشغيل معماري مدعوم بالذكاء الاصطناعي — يجمع بين GPT-5 وGemini وOpenRouter لتمكين المهندسين المعماريين من التصميم والتحليل وتوليد الرسومات والأكواد تلقائياً.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- `pnpm --filter @workspace/ak-pro run dev` — تشغيل الواجهة الأمامية (port 25658)
+- `pnpm --filter @workspace/api-server run dev` — تشغيل خادم API (port 8080)
+- `pnpm run typecheck` — فحص TypeScript كامل
+- `pnpm run build` — بناء كامل لجميع الحزم
+- `pnpm --filter @workspace/api-spec run codegen` — إعادة توليد React hooks وZod schemas
+- `pnpm --filter @workspace/db run push` — تطبيق تغييرات قاعدة البيانات (dev فقط)
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
+- Frontend: React + Vite + Tailwind CSS v4 + Framer Motion + Three.js
 - API: Express 5
 - DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
+- AI: OpenAI (GPT-5), Gemini, OpenRouter — عبر Replit AI Integrations
+- Validation: Zod (zod/v4), drizzle-zod
+- API codegen: Orval (من OpenAPI spec)
 - Build: esbuild (CJS bundle)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `lib/api-spec/openapi.yaml` — مصدر الحقيقة لعقود API
+- `lib/db/src/schema/` — مخططات قاعدة البيانات (Drizzle)
+- `lib/integrations/` — تكاملات الذكاء الاصطناعي (OpenAI, Gemini, OpenRouter)
+- `artifacts/ak-pro/src/pages/` — صفحات التطبيق
+- `artifacts/ak-pro/src/components/` — مكونات واجهة المستخدم
+- `artifacts/api-server/src/routes/` — مسارات API
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- **Multi-AI approach**: يستخدم OpenAI للمحادثات والصوت والصور، Gemini لتحليل الصور، OpenRouter لنماذج متخصصة
+- **Contract-first API**: OpenAPI spec يُولِّد React Query hooks وZod schemas تلقائياً
+- **Streaming responses**: جميع استجابات LLM تتم عبر SSE للحصول على استجابة فورية
+- **i18n built-in**: دعم عربي وإنجليزي مدمج من البداية
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- `/` — الصفحة الرئيسية مع لمحة عن المميزات
+- `/ai-tools` — محادثة ذكاء اصطناعي متعددة النماذج
+- `/live-architect` — معماري صوتي حي بالذكاء الاصطناعي
+- `/image-analyzer` — تحليل الصور المعمارية
+- `/image-studio` — توليد الصور بالذكاء الاصطناعي
+- `/video-studio` — استوديو الفيديو
+- `/drawings` — تحويل الرسومات التخطيطية
+- `/cad-automation` — أتمتة AutoCAD
+- `/lisp-generator` — توليد أكواد LISP لـ AutoCAD
+- `/structural` — تحليل الهياكل الإنشائية
+- `/boq` — جدول الكميات
+- `/reinforcement-viewer` — عارض التسليح الإنشائي (Three.js)
+- `/projects` — إدارة المشاريع
+- `/settings` — الإعدادات
 
-## User preferences
+## Required env
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- `DATABASE_URL` — Postgres connection string (مُعدَّ تلقائياً)
+- `AI_INTEGRATIONS_OPENAI_BASE_URL` + `AI_INTEGRATIONS_OPENAI_API_KEY`
+- `AI_INTEGRATIONS_GEMINI_BASE_URL` + `AI_INTEGRATIONS_GEMINI_API_KEY`
+- `AI_INTEGRATIONS_OPENROUTER_BASE_URL` + `AI_INTEGRATIONS_OPENROUTER_API_KEY`
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- بعد نقل مكتبات التكامل إلى `lib/integrations/`، يجب حذف `pnpm-lock.yaml` وإعادة `pnpm install` لتحديث الـ symlinks
+- خادم API يُبنى قبل التشغيل (esbuild) — لا تشغّل `tsx` مباشرة
+- مسار API الكامل: `/api/...` (الـ proxy يوجه `/api` لخادم 8080)
 
 ## Pointers
 
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- راجع `pnpm-workspace` skill لهيكل workspace وإعداد TypeScript
+- راجع `ai-integrations-openai` skill لإعداد تكاملات الذكاء الاصطناعي
