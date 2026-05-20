@@ -5,9 +5,10 @@ import {
   Code2, Download, Copy, Check, Loader2, ChevronRight, Zap,
   Search, Brain, BookOpen, Cpu, ShieldCheck, FileCode, CheckCircle2,
   AlertTriangle, XCircle, RotateCcw, Play, Terminal, Layers,
-  Box, Grid3x3, ArrowUp, TrendingUp, Eye, ClipboardList,
+  Box, Grid3x3, ArrowUp, TrendingUp, Eye, ClipboardList, FileText,
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import { exportLispPDF } from "@/lib/export";
 
 // ─── Pipeline Stage Types ───────────────────────────────────────────────────
 type PipelineStatus = "idle" | "running" | "done" | "error";
@@ -996,6 +997,21 @@ ${commentChar}══════════════════════
                       <button onClick={downloadLsp} className="btn btn-primary btn-sm" style={{ gap: 5 }}>
                         <Download style={{ width: 12, height: 12 }} />
                         {result.filename}
+                      </button>
+                      <button
+                        onClick={() => exportLispPDF({
+                          prompt,
+                          code: result.code,
+                          elementType: currentTemplate.nameEn,
+                          scriptType: currentScriptType.nameEn,
+                          commandList: result.commands,
+                          layerList: result.layers,
+                        })}
+                        className="btn btn-ghost btn-sm"
+                        style={{ gap: 5 }}
+                      >
+                        <FileText style={{ width: 12, height: 12, color: "#f43f5e" }} />
+                        PDF
                       </button>
                     </div>
                   </div>

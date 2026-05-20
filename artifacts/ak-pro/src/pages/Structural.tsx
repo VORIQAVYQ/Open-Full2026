@@ -5,9 +5,10 @@ import {
   Calculator, ChevronRight, Bot, User, Loader2, Send, Plus,
   BookOpen, AlertCircle, CheckCircle2, BarChart3, Download,
   Layers, Box, Grid3x3, ArrowUp, TrendingUp, RotateCcw,
-  FileText, Zap, Copy, Check,
+  FileText, Zap, Copy, Check, FileSpreadsheet,
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import { exportStructuralPDF, exportStructuralExcel } from "@/lib/export";
 
 type Module =
   | "beam" | "slab-solid" | "slab-hollow" | "slab-flat"
@@ -385,21 +386,18 @@ If the user provides an input prompt, incorporate it into your analysis.`;
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const downloadReport = () => {
-    const content = messages.map(m => `${m.role === "user" ? ">>> INPUT" : "--- STRUCTURAL ENGINEER"}\n${m.content}`).join("\n\n");
-    const header = `AK P-PRO™ — Structural Engineering Report
-Module: ${lang === "ar" ? module.nameAr : module.nameEn}
-Parameters: ${module.params.map(p => `${p.labelEn}: ${params[p.id] ?? p.defaultValue}${p.unit}`).join(", ")}
-Generated: ${new Date().toLocaleDateString()}
-${"=".repeat(60)}\n\n`;
-    const blob = new Blob([header + content], { type: "text/plain" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `structural-report-${module.id}.txt`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
+  const structuralExportOpts = () => ({
+    moduleName: lang === "ar" ? module.nameAr : module.nameEn,
+    params: module.params.map(p => ({
+      label: p.labelEn,
+      value: params[p.id] ?? p.defaultValue,
+      unit: p.unit,
+    })),
+    messages,
+  });
+
+  const doExportPDF   = () => { if (messages.length) exportStructuralPDF(structuralExportOpts()); };
+  const doExportExcel = () => { if (messages.length) exportStructuralExcel(structuralExportOpts()); };
 
   return (
     <AppLayout>
@@ -457,9 +455,13 @@ ${"=".repeat(60)}\n\n`;
                   {copied ? <Check style={{ width: 13, height: 13, color: "#22c55e" }} /> : <Copy style={{ width: 13, height: 13 }} />}
                   {lang === "ar" ? "نسخ" : "Copy"}
                 </button>
-                <button onClick={downloadReport} className="btn btn-ghost btn-sm" style={{ gap: 6 }}>
-                  <Download style={{ width: 13, height: 13 }} />
-                  {lang === "ar" ? "تقرير" : "Report"}
+                <button onClick={doExportExcel} className="btn btn-ghost btn-sm" style={{ gap: 6 }}>
+                  <FileSpreadsheet style={{ width: 13, height: 13, color: "#22c55e" }} />
+                  {lang === "ar" ? "Excel" : "Excel"}
+                </button>
+                <button onClick={doExportPDF} className="btn btn-ghost btn-sm" style={{ gap: 6 }}>
+                  <FileText style={{ width: 13, height: 13, color: "#f43f5e" }} />
+                  {lang === "ar" ? "PDF" : "PDF"}
                 </button>
                 <button onClick={() => { setMessages([]); setInput(""); }} className="btn btn-ghost btn-sm" style={{ gap: 6 }}>
                   <RotateCcw style={{ width: 13, height: 13 }} />

@@ -1,6 +1,6 @@
 import { AppLayout } from "@/components/layout/AppLayout";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Trash2, LayoutTemplate, BarChart3, Image, Video, FileText, Clock, TrendingUp, Loader2 } from "lucide-react";
+import { Plus, Trash2, LayoutTemplate, BarChart3, Image, Video, FileText, Clock, TrendingUp, Loader2, FileSpreadsheet, Download } from "lucide-react";
 import { useState } from "react";
 import {
   useListProjects, useGetProjectStats, useCreateProject, useDeleteProject,
@@ -8,6 +8,7 @@ import {
 } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useI18n } from "@/lib/i18n";
+import { exportProjectsPDF, exportProjectsExcel } from "@/lib/export";
 
 export default function Projects() {
   const { t } = useI18n();
@@ -57,9 +58,31 @@ export default function Projects() {
             </div>
             <p className="ds-body" style={{ color: "hsl(var(--muted-foreground))", paddingInlineStart: 52 }}>{t("proj_desc")}</p>
           </div>
-          <button onClick={() => setShowCreate(true)} className="btn btn-primary btn-md" style={{ flexShrink: 0 }}>
-            <Plus style={{ width: 16, height: 16 }} /> {t("proj_new")}
-          </button>
+          <div style={{ display: "flex", gap: 8, flexShrink: 0 }}>
+            {projects?.length ? (
+              <>
+                <button
+                  onClick={() => exportProjectsExcel({ projects: projects as any[], stats: stats as any })}
+                  className="btn btn-ghost btn-md"
+                  style={{ gap: 7 }}
+                >
+                  <FileSpreadsheet style={{ width: 15, height: 15, color: "#22c55e" }} />
+                  Excel
+                </button>
+                <button
+                  onClick={() => exportProjectsPDF({ projects: projects as any[], stats: stats as any })}
+                  className="btn btn-ghost btn-md"
+                  style={{ gap: 7 }}
+                >
+                  <FileText style={{ width: 15, height: 15, color: "#f43f5e" }} />
+                  PDF
+                </button>
+              </>
+            ) : null}
+            <button onClick={() => setShowCreate(true)} className="btn btn-primary btn-md">
+              <Plus style={{ width: 16, height: 16 }} /> {t("proj_new")}
+            </button>
+          </div>
         </motion.div>
 
         {/* Stats bar */}

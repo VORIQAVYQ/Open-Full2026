@@ -7,6 +7,7 @@ import {
   Download, Copy, Check, ExternalLink, Hash, Package, DollarSign, ChevronDown,
   Sparkles, Zap,
 } from "lucide-react";
+import { exportConversationPDF } from "@/lib/export";
 import { cn } from "@/lib/utils";
 import { Link } from "wouter";
 import {
@@ -332,6 +333,20 @@ export default function AiTools() {
               <div className="glass-panel" style={{ padding: "16px 24px", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
                 {/* Model picker row */}
                 <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "10px" }}>
+                  {msgs.length > 0 && (
+                    <button
+                      onClick={() => exportConversationPDF({
+                        title: conv?.title ?? "AI Conversation",
+                        model: currentChatModel.name,
+                        messages: msgs,
+                      })}
+                      className="btn btn-ghost btn-sm"
+                      style={{ gap: 5, height: 30, fontSize: "12px", borderRadius: "8px", flexShrink: 0 }}
+                    >
+                      <FileText style={{ width: 12, height: 12, color: "#f43f5e" }} />
+                      PDF
+                    </button>
+                  )}
                   <div style={{ position: "relative" }}>
                     <button
                       onClick={() => setShowModelPicker(p => !p)}

@@ -1,9 +1,10 @@
 import { AppLayout } from "@/components/layout/AppLayout";
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Upload, ScanLine, Loader2, X, CheckCircle2, Lightbulb, Layers, Drill } from "lucide-react";
+import { Upload, ScanLine, Loader2, X, CheckCircle2, Lightbulb, Layers, Drill, FileText } from "lucide-react";
 import { useAnalyzeOpenaiImage } from "@workspace/api-client-react";
 import { useI18n } from "@/lib/i18n";
+import { exportImageAnalysisPDF } from "@/lib/export";
 
 export default function ImageAnalyzer() {
   const { t } = useI18n();
@@ -165,6 +166,26 @@ export default function ImageAnalyzer() {
 
               {result && (
                 <motion.div key="results" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+                  {/* Export button */}
+                  <div style={{ display: "flex", justifyContent: "flex-end" }}>
+                    <button
+                      onClick={() => exportImageAnalysisPDF({
+                        filename: imageFile?.name ?? "image",
+                        question,
+                        facadeStyle: result.facadeStyle,
+                        structuralSystem: result.structuralSystem,
+                        materials: result.materials,
+                        insights: result.insights,
+                        recommendations: result.recommendations,
+                      })}
+                      className="btn btn-ghost btn-sm"
+                      style={{ gap: 6 }}
+                    >
+                      <FileText style={{ width: 13, height: 13, color: "#f43f5e" }} />
+                      Export PDF
+                    </button>
+                  </div>
+
                   {/* Facade + Structural */}
                   <div className="ds-card">
                     <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>

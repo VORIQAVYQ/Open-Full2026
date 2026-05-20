@@ -5,9 +5,10 @@ import {
   FileSpreadsheet, Download, Copy, Check, Loader2, ChevronRight,
   Plus, Trash2, RefreshCw, Printer, BarChart3, Package,
   Layers, Cpu, Zap, CheckCircle2, ClipboardList, Building2,
-  MapPin, Ruler, Settings2, AlertTriangle,
+  MapPin, Ruler, Settings2, AlertTriangle, FileText,
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import { exportBoqPDF, exportBoqExcel } from "@/lib/export";
 
 // ─── Types ─────────────────────────────────────────────────────────────────
 interface BOQItem {
@@ -336,35 +337,20 @@ After all sections, provide a GRAND TOTAL summary.`;
     }
   };
 
-  const exportCSV = () => {
-    if (!sections.length) return;
-    const rows: string[] = [
-      `"BOQ - ${project.nameEn || project.nameAr}"`,
-      `"Project Type","${PROJECT_TYPES.find(t => t.id === project.type)?.en}"`,
-      `"Location","${project.location}"`,
-      `"Total Area","${parseInt(project.floors || "1") * parseInt(project.areaPerFloor || "100")} m²"`,
-      `"Generated","${new Date().toLocaleDateString()}"`,
-      "",
-      `"No.","Description","Unit","Qty","Rate (EGP)","Amount (EGP)"`,
-    ];
-    for (const sec of sections) {
-      rows.push(`"","--- ${lang === "ar" ? sec.titleAr : sec.titleEn} ---","","","",""`);
-      for (const item of sec.items) {
-        rows.push(`"${item.no}","${item.description}","${item.unit}","${item.qty}","${item.rate}","${item.amount}"`);
-      }
-      rows.push(`"","Section Total","","","","${sec.total}"`);
-      rows.push("");
-    }
-    rows.push(`"","","","","GRAND TOTAL","${grandTotal}"`);
+  const boqExportOpts = () => ({
+    projectName: project.nameEn || project.nameAr,
+    projectType: PROJECT_TYPES.find(t => t.id === project.type)?.en ?? project.type,
+    location: project.location,
+    floors: project.floors,
+    areaPerFloor: project.areaPerFloor,
+    standard: STANDARDS.find(s => s.id === project.standard)?.en ?? project.standard,
+    sections,
+    grandTotal,
+    lang,
+  });
 
-    const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `BOQ_${project.nameEn || "Project"}_${Date.now()}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
+  const doExportExcel = () => { if (sections.length) exportBoqExcel(boqExportOpts()); };
+  const doExportPDF   = () => { if (sections.length) exportBoqPDF(boqExportOpts()); };
 
   const copyText = () => {
     if (!sections.length) return;
@@ -599,9 +585,13 @@ After all sections, provide a GRAND TOTAL summary.`;
                     {copied ? <Check style={{ width: 12, height: 12, color: "#22c55e" }} /> : <Copy style={{ width: 12, height: 12 }} />}
                     {lang === "ar" ? "نسخ" : "Copy"}
                   </button>
-                  <button onClick={exportCSV} className="btn btn-ghost btn-sm" style={{ gap: 6 }}>
-                    <Download style={{ width: 12, height: 12 }} />
-                    {lang === "ar" ? "تصدير CSV" : "Export CSV"}
+                  <button onClick={doExportExcel} className="btn btn-ghost btn-sm" style={{ gap: 6 }}>
+                    <FileSpreadsheet style={{ width: 12, height: 12, color: "#22c55e" }} />
+                    {lang === "ar" ? "Excel" : "Excel"}
+                  </button>
+                  <button onClick={doExportPDF} className="btn btn-ghost btn-sm" style={{ gap: 6 }}>
+                    <FileText style={{ width: 12, height: 12, color: "#f43f5e" }} />
+                    {lang === "ar" ? "PDF" : "PDF"}
                   </button>
                   <button onClick={generate} className="btn btn-ghost btn-sm" style={{ gap: 6 }}>
                     <RefreshCw style={{ width: 12, height: 12 }} />
