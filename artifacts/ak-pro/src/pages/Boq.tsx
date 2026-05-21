@@ -8,7 +8,8 @@ import {
   MapPin, Ruler, Settings2, AlertTriangle, FileText,
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
-import { exportBoqPDF, exportBoqExcel } from "@/lib/export";
+import { exportBoqPDF } from "@/lib/export";
+import { exportBoqExcelPro } from "@/lib/exportExcelPro";
 
 // ─── Types ─────────────────────────────────────────────────────────────────
 interface BOQItem {
@@ -349,7 +350,19 @@ After all sections, provide a GRAND TOTAL summary.`;
     lang,
   });
 
-  const doExportExcel = () => { if (sections.length) exportBoqExcel(boqExportOpts()); };
+  const doExportExcel = async () => {
+    if (!sections.length) return;
+    const o = boqExportOpts();
+    await exportBoqExcelPro({
+      ...o,
+      sections: o.sections.map(s => ({
+        ...s,
+        titleAr: s.titleAr,
+        color: s.color,
+        id: s.id,
+      })),
+    });
+  };
   const doExportPDF   = () => { if (sections.length) exportBoqPDF(boqExportOpts()); };
 
   const copyText = () => {
