@@ -248,6 +248,7 @@ const AR = {
   nav_lisp_generator: "مولد AutoLISP",
   nav_cad_automation: "أتمتة CAD",
   nav_boq: "جداول الكميات",
+  nav_dwg_viewer: "عارض DWG/DXF",
 
   // Home — LISP feature card
   feat_lisp: "مولد AutoLISP",
@@ -358,6 +359,7 @@ const EN: typeof AR = {
   nav_lisp_generator: "AutoLISP Generator",
   nav_cad_automation: "CAD Automation",
   nav_boq: "Bill of Quantities",
+  nav_dwg_viewer: "DWG/DXF Viewer",
 
   // Home — LISP feature card
   feat_lisp: "AutoLISP Generator",

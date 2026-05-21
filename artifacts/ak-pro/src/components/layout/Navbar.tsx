@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import {
   Activity, LayoutTemplate, Layers, Settings, Video, FileText,
   Image as ImageIcon, Sparkles, Code2, Calculator, Hexagon,
-  ChevronDown, Wrench, Zap, ClipboardList, Menu, X, Globe,
+  ChevronDown, Wrench, Zap, ClipboardList, Menu, X, Globe, ScanLine,
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { useState, useRef, useEffect, useCallback } from "react";
@@ -24,6 +24,7 @@ const MEDIA_CHILDREN: NavChild[] = [
 ];
 
 const ENGINEERING_CHILDREN: NavChild[] = [
+  { key: "nav_dwg_viewer",           href: "/dwg-viewer",           icon: ScanLine,      desc: "فتح ملفات DWG/DXF ثلاثياً" },
   { key: "nav_structural",           href: "/structural",           icon: Calculator,    desc: "تحليل الإنشائي بالذكاء الاصطناعي" },
   { key: "nav_reinforcement_viewer", href: "/reinforcement-viewer", icon: Layers,        desc: "عارض التسليح ثلاثي الأبعاد" },
   { key: "nav_lisp_generator",       href: "/lisp-generator",       icon: Zap,           desc: "توليد أكواد AutoCAD" },
