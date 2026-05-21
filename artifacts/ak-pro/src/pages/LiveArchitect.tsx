@@ -1,5 +1,6 @@
 import { AppLayout } from "@/components/layout/AppLayout";
 import { useState, useRef, useEffect } from "react";
+import { useMobile } from "@/lib/useMobile";
 import { motion, AnimatePresence } from "framer-motion";
 import { Send, Bot, User, Sparkles, Loader2, ChevronRight, RotateCcw } from "lucide-react";
 import { useCreateOpenaiConversation } from "@workspace/api-client-react";
@@ -9,6 +10,8 @@ interface Msg { role: "user" | "assistant"; content: string; }
 
 export default function LiveArchitect() {
   const { t, isRTL } = useI18n();
+  const isMobile = useMobile();
+  const [panelOpen, setPanelOpen] = useState(true);
 
   const DESIGN_MODES = [
     { id: "facade",      emoji: "🏢", titleKey: "dm_facade" as const,     descKey: "dm_facade_desc" as const },
@@ -98,7 +101,7 @@ export default function LiveArchitect() {
 
   return (
     <AppLayout>
-      <div style={{ display: "flex", height: "calc(100vh - var(--navbar-h))", overflow: "hidden" }}>
+      <div className="split-pane">
 
         {/* Background */}
         <div className="absolute inset-0 pointer-events-none" style={{ overflow: "hidden", zIndex: 0 }}>
@@ -114,9 +117,9 @@ export default function LiveArchitect() {
         <motion.aside
           initial={{ x: isRTL ? 16 : -16, opacity: 0 }} animate={{ x: 0, opacity: 1 }}
           transition={{ duration: 0.35 }}
-          className="glass-panel"
+          className={`glass-panel split-pane-left${isMobile && !panelOpen ? " mobile-collapsed" : ""}`}
           style={{
-            width: 260, flexShrink: 0, display: "flex", flexDirection: "column",
+            width: 260,
             borderInlineEnd: "1px solid rgba(255,255,255,0.06)",
             zIndex: 10, padding: "24px"
           }}
@@ -213,7 +216,16 @@ export default function LiveArchitect() {
         </motion.aside>
 
         {/* Chat area */}
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", overflow: "hidden", zIndex: 10 }}>
+        <div className="split-pane-right" style={{ zIndex: 10 }}>
+          {/* Mobile panel toggle */}
+          <div className="mobile-panel-bar">
+            <span style={{ fontSize: 12, color: "hsl(var(--muted-foreground))", fontWeight: 600 }}>
+              {isRTL ? "المعماري الحي" : "Live Architect"}
+            </span>
+            <button className="mobile-panel-btn" onClick={() => setPanelOpen(v => !v)}>
+              {panelOpen ? (isRTL ? "إخفاء المعلومات" : "Hide Info") : (isRTL ? "إظهار المعلومات" : "Show Info")}
+            </button>
+          </div>
           {/* Messages */}
           <div style={{ flex: 1, overflowY: "auto", padding: "32px" }} className="space-y-5">
             <AnimatePresence initial={false}>

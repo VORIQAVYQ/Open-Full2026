@@ -1,5 +1,6 @@
 import { AppLayout } from "@/components/layout/AppLayout";
 import { useState } from "react";
+import { useMobile } from "@/lib/useMobile";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Code2, Download, Copy, Check, Loader2, ChevronRight, Zap,
@@ -482,6 +483,8 @@ interface GenerationResult {
 
 export default function LispGenerator() {
   const { lang, isRTL } = useI18n();
+  const isMobile = useMobile();
+  const [panelOpen, setPanelOpen] = useState(true);
   const [prompt, setPrompt] = useState("");
   const [activeTemplate, setActiveTemplate] = useState<string>("beam");
   const [activeScriptType, setActiveScriptType] = useState<string>("autolisp");
@@ -700,7 +703,7 @@ ${commentChar}══════════════════════
 
   return (
     <AppLayout>
-      <div style={{ display: "flex", height: "calc(100vh - var(--navbar-h))", overflow: "hidden", flexDirection: "column" }}>
+      <div className="page-flex-col" style={{ flexDirection: "column" }}>
 
         {/* ── Top: Pipeline Bar ───────────────────── */}
         <div
@@ -747,10 +750,10 @@ ${commentChar}══════════════════════
         </div>
 
         {/* ── Bottom: Two panels ──────────────────── */}
-        <div style={{ flex: 1, display: "flex", overflow: "hidden" }}>
+        <div className="split-pane" style={{ flex: 1 }}>
 
           {/* ── Left: Input workspace ──────────────── */}
-          <div style={{ width: 380, flexShrink: 0, display: "flex", flexDirection: "column", borderInlineEnd: "1px solid rgba(255,255,255,0.06)", overflow: "hidden" }}>
+          <div className={`split-pane-left${isMobile && !panelOpen ? " mobile-collapsed" : ""}`} style={{ width: 380, borderInlineEnd: "1px solid rgba(255,255,255,0.06)" }}>
 
             {/* Script Type Selector */}
             <div style={{ padding: "12px 16px 10px", borderBottom: "1px solid rgba(255,255,255,0.05)", flexShrink: 0 }}>
@@ -896,7 +899,16 @@ ${commentChar}══════════════════════
           </div>
 
           {/* ── Right: Output workspace ─────────────── */}
-          <div style={{ flex: 1, display: "flex", flexDirection: "column", overflow: "hidden" }}>
+          <div className="split-pane-right">
+            {/* Mobile panel toggle */}
+            <div className="mobile-panel-bar">
+              <span style={{ fontSize: 12, color: "hsl(var(--muted-foreground))", fontWeight: 600 }}>
+                {lang === "ar" ? "النتيجة" : "Output"}
+              </span>
+              <button className="mobile-panel-btn" onClick={() => setPanelOpen(v => !v)}>
+                {panelOpen ? (lang === "ar" ? "إخفاء الإدخال" : "Hide Input") : (lang === "ar" ? "إظهار الإدخال" : "Show Input")}
+              </button>
+            </div>
 
             {!result && !isProcessing && (
               <motion.div

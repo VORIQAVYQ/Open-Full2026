@@ -1,5 +1,6 @@
 import { AppLayout } from "@/components/layout/AppLayout";
 import { useState, useRef, useEffect, useCallback } from "react";
+import { useMobile } from "@/lib/useMobile";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Mic, Send, Plus, Trash2, Phone, PhoneOff, MessageSquare,
@@ -72,6 +73,8 @@ const CHAT_MODELS: Array<{ id: ChatModel; name: string; badge: string; color: st
 
 export default function AiTools() {
   const { t, isRTL } = useI18n();
+  const isMobile = useMobile();
+  const [panelOpen, setPanelOpen] = useState(true);
   const qc = useQueryClient();
   const [activeId, setActiveId]       = useState<number | null>(null);
   const [inputText, setInputText]     = useState("");
@@ -209,14 +212,14 @@ export default function AiTools() {
 
   return (
     <AppLayout>
-      <div style={{ display: "flex", height: "calc(100vh - var(--navbar-h))", overflow: "hidden" }}>
+      <div className="split-pane">
 
         {/* ── Left sidebar ───────────────────────── */}
         <motion.aside
           initial={{ x: isRTL ? 16 : -16, opacity: 0 }} animate={{ x: 0, opacity: 1 }}
           transition={{ duration: 0.35 }}
-          className="glass-panel"
-          style={{ width: 240, flexShrink: 0, display: "flex", flexDirection: "column", borderInlineEnd: "1px solid rgba(255,255,255,0.06)" }}
+          className={`glass-panel split-pane-left${isMobile && !panelOpen ? " mobile-collapsed" : ""}`}
+          style={{ width: 240, borderInlineEnd: "1px solid rgba(255,255,255,0.06)" }}
         >
           <div style={{ padding: "16px", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
             <button
@@ -266,7 +269,16 @@ export default function AiTools() {
         </motion.aside>
 
         {/* ── Center chat ────────────────────────── */}
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", overflow: "hidden" }}>
+        <div className="split-pane-right">
+          {/* Mobile panel toggle */}
+          <div className="mobile-panel-bar">
+            <span style={{ fontSize: 12, color: "hsl(var(--muted-foreground))", fontWeight: 600 }}>
+              {isRTL ? "أدوات الذكاء الاصطناعي" : "AI Tools"}
+            </span>
+            <button className="mobile-panel-btn" onClick={() => setPanelOpen(v => !v)}>
+              {panelOpen ? (isRTL ? "إخفاء المحادثات" : "Hide Sessions") : (isRTL ? "إظهار المحادثات" : "Show Sessions")}
+            </button>
+          </div>
           {activeId ? (
             <>
               {/* Messages */}

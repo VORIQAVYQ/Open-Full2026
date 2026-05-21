@@ -1,5 +1,6 @@
 import { AppLayout } from "@/components/layout/AppLayout";
 import { useState, useRef, useEffect } from "react";
+import { useMobile } from "@/lib/useMobile";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Calculator, ChevronRight, Bot, User, Loader2, Send, Plus,
@@ -265,6 +266,8 @@ const MODULES: ModuleDef[] = [
 
 export default function Structural() {
   const { lang, isRTL } = useI18n();
+  const isMobile = useMobile();
+  const [panelOpen, setPanelOpen] = useState(true);
   const [activeModule, setActiveModule] = useState<Module>("beam");
   const [params, setParams] = useState<Record<string, string>>({});
   const [messages, setMessages] = useState<Msg[]>([]);
@@ -401,14 +404,14 @@ If the user provides an input prompt, incorporate it into your analysis.`;
 
   return (
     <AppLayout>
-      <div style={{ display: "flex", height: "calc(100vh - var(--navbar-h))", overflow: "hidden" }}>
+      <div className="split-pane">
 
         {/* ── Left: Module selector ───────────────── */}
         <motion.aside
           initial={{ x: isRTL ? 16 : -16, opacity: 0 }} animate={{ x: 0, opacity: 1 }}
           transition={{ duration: 0.35 }}
-          className="glass-panel"
-          style={{ width: 200, flexShrink: 0, display: "flex", flexDirection: "column", borderInlineEnd: "1px solid rgba(255,255,255,0.06)", overflowY: "auto", padding: "12px 10px" }}
+          className={`glass-panel split-pane-left${isMobile && !panelOpen ? " mobile-collapsed" : ""}`}
+          style={{ width: 200, borderInlineEnd: "1px solid rgba(255,255,255,0.06)", padding: "12px 10px" }}
         >
           <p className="ds-caption" style={{ color: "hsl(var(--primary))", marginBottom: 10, paddingInline: 4, letterSpacing: "0.08em" }}>
             {lang === "ar" ? "وحدات الإنشائي" : "STRUCTURAL MODULES"}
@@ -434,7 +437,17 @@ If the user provides an input prompt, incorporate it into your analysis.`;
         </motion.aside>
 
         {/* ── Center: Chat area ────────────────────── */}
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", overflow: "hidden" }}>
+        <div className="split-pane-right">
+
+          {/* Mobile panel toggle */}
+          <div className="mobile-panel-bar">
+            <span style={{ fontSize: 12, color: "hsl(var(--muted-foreground))", fontWeight: 600 }}>
+              {lang === "ar" ? "التحليل الإنشائي" : "Structural Analysis"}
+            </span>
+            <button className="mobile-panel-btn" onClick={() => setPanelOpen(v => !v)}>
+              {panelOpen ? (lang === "ar" ? "إخفاء الوحدات" : "Hide Modules") : (lang === "ar" ? "إظهار الوحدات" : "Show Modules")}
+            </button>
+          </div>
 
           {/* Module header */}
           <div className="glass-panel" style={{ padding: "12px 20px", borderBottom: "1px solid rgba(255,255,255,0.06)", display: "flex", alignItems: "center", gap: 12, flexShrink: 0 }}>

@@ -673,3 +673,131 @@
   .border.active-elevate-2:not(.no-active-interaction-elevate)::after,
   .border.hover-elevate:not(.no-hover-interaction-elevate)::after { inset: -1px; }
 }
+
+/* ============================================
+   SPLIT-PANE RESPONSIVE SYSTEM
+   ============================================ */
+
+.split-pane {
+  display: flex;
+  height: calc(100vh - var(--navbar-h));
+  overflow: hidden;
+}
+
+/* For pages that have an outer column layout wrapping a split-pane */
+.page-flex-col {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--navbar-h));
+  overflow: hidden;
+}
+
+.split-pane-left {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.25s ease;
+}
+
+.split-pane-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.mobile-panel-bar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  :root { --navbar-h: 56px; }
+
+  .page-flex-col {
+    height: auto !important;
+    min-height: calc(100dvh - var(--navbar-h));
+    overflow: visible !important;
+  }
+
+  .split-pane {
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: calc(100dvh - var(--navbar-h));
+    overflow: visible !important;
+  }
+
+  .split-pane-left {
+    width: 100% !important;
+    min-width: 0 !important;
+    border-inline-end: none !important;
+    border-bottom: 1px solid rgba(255,255,255,0.07) !important;
+    max-height: 55dvh;
+    overflow-y: auto !important;
+    flex-shrink: 0 !important;
+    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
+  }
+
+  .split-pane-left.mobile-collapsed {
+    max-height: 0 !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    border-bottom: none !important;
+    pointer-events: none;
+  }
+
+  .split-pane-right {
+    min-height: 55dvh;
+    flex: 1;
+    overflow-y: auto !important;
+  }
+
+  .mobile-panel-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.015);
+    flex-shrink: 0;
+    z-index: 20;
+    position: sticky;
+    top: 0;
+  }
+
+  .mobile-panel-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.04);
+    color: hsl(var(--foreground));
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    letter-spacing: 0.03em;
+  }
+
+  .mobile-panel-btn:active {
+    background: rgba(255,255,255,0.08);
+  }
+
+  /* Shrink padding on mobile for all pages */
+  .ds-page-header { padding: 16px 14px 10px !important; }
+
+  /* Tighten chat bubbles on mobile */
+  .chat-bubble { max-width: 90% !important; }
+}
+
+/* ── Navbar height on mobile ── */
+@media (max-width: 768px) {
+  .glass-nav {
+    height: 56px !important;
+  }
+}

@@ -1,5 +1,6 @@
 import { AppLayout } from "@/components/layout/AppLayout";
 import { useState } from "react";
+import { useMobile } from "@/lib/useMobile";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FileSpreadsheet, Download, Copy, Check, Loader2, ChevronRight,
@@ -139,6 +140,8 @@ function BоqTable({ section, lang }: { section: BOQSection; lang: string }) {
 // ─── Main Component ──────────────────────────────────────────────────────────
 export default function Boq() {
   const { lang, isRTL } = useI18n();
+  const isMobile = useMobile();
+  const [panelOpen, setPanelOpen] = useState(true);
 
   const [project, setProject] = useState<ProjectInfo>({
     nameAr: "", nameEn: "", type: "residential", location: "",
@@ -385,10 +388,10 @@ After all sections, provide a GRAND TOTAL summary.`;
 
   return (
     <AppLayout>
-      <div style={{ display: "flex", height: "calc(100vh - var(--navbar-h))", overflow: "hidden" }}>
+      <div className="split-pane">
 
         {/* ── Left: Project Setup ──────────────────── */}
-        <div style={{ width: 360, flexShrink: 0, display: "flex", flexDirection: "column", borderInlineEnd: "1px solid rgba(255,255,255,0.06)", overflowY: "auto" }}>
+        <div className={`split-pane-left${isMobile && !panelOpen ? " mobile-collapsed" : ""}`} style={{ width: 360, borderInlineEnd: "1px solid rgba(255,255,255,0.06)" }}>
 
           {/* Header */}
           <div style={{ padding: "16px 18px 12px", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
@@ -567,7 +570,17 @@ After all sections, provide a GRAND TOTAL summary.`;
         </div>
 
         {/* ── Right: BOQ Output ────────────────────── */}
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", overflow: "hidden" }}>
+        <div className="split-pane-right">
+
+          {/* Mobile panel toggle */}
+          <div className="mobile-panel-bar">
+            <span style={{ fontSize: 12, color: "hsl(var(--muted-foreground))", fontWeight: 600 }}>
+              {lang === "ar" ? "جدول الكميات" : "BOQ Output"}
+            </span>
+            <button className="mobile-panel-btn" onClick={() => setPanelOpen(v => !v)}>
+              {panelOpen ? (lang === "ar" ? "إخفاء الإعدادات" : "Hide Setup") : (lang === "ar" ? "إظهار الإعدادات" : "Show Setup")}
+            </button>
+          </div>
 
           {/* Output header */}
           <div style={{ padding: "10px 20px", borderBottom: "1px solid rgba(255,255,255,0.06)", display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>

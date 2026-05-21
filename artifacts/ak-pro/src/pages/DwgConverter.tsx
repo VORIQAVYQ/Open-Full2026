@@ -1,5 +1,6 @@
 import { AppLayout } from "@/components/layout/AppLayout";
 import { useState, useRef, useCallback, useEffect } from "react";
+import { useMobile } from "@/lib/useMobile";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Upload, Download, FileCode2, ImageIcon, FileText,
@@ -167,6 +168,8 @@ function fmtSize(bytes: number): string {
 // ─── Main Component ───────────────────────────────────────────────────────────
 export default function DwgConverter() {
   const { lang, isRTL } = useI18n();
+  const isMobile = useMobile();
+  const [panelOpen, setPanelOpen] = useState(true);
   const [file, setFile] = useState<ConvertedFile | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -340,10 +343,10 @@ export default function DwgConverter() {
 
   return (
     <AppLayout>
-      <div style={{ display: "flex", height: "calc(100vh - var(--navbar-h))", overflow: "hidden" }}>
+      <div className="split-pane">
 
         {/* ── Left Panel ── */}
-        <div style={{ width: 340, flexShrink: 0, display: "flex", flexDirection: "column", borderInlineEnd: "1px solid rgba(255,255,255,0.06)", overflowY: "auto" }}>
+        <div className={`split-pane-left${isMobile && !panelOpen ? " mobile-collapsed" : ""}`} style={{ width: 340, borderInlineEnd: "1px solid rgba(255,255,255,0.06)" }}>
 
           {/* Header */}
           <div style={{ padding: "16px 18px 12px", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
@@ -529,7 +532,17 @@ export default function DwgConverter() {
         </div>
 
         {/* ── Right: Preview ── */}
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", overflow: "hidden" }}>
+        <div className="split-pane-right">
+
+          {/* Mobile panel toggle */}
+          <div className="mobile-panel-bar">
+            <span style={{ fontSize: 12, color: "hsl(var(--muted-foreground))", fontWeight: 600 }}>
+              {lang === "ar" ? "معاينة الملف" : "File Preview"}
+            </span>
+            <button className="mobile-panel-btn" onClick={() => setPanelOpen(v => !v)}>
+              {panelOpen ? (lang === "ar" ? "إخفاء القائمة" : "Hide Files") : (lang === "ar" ? "إظهار القائمة" : "Show Files")}
+            </button>
+          </div>
 
           {/* Preview toolbar */}
           <div style={{ height: 44, flexShrink: 0, display: "flex", alignItems: "center", gap: 8, padding: "0 16px", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
