@@ -11,6 +11,8 @@ const AR = {
   nav_video_studio: "استوديو الفيديو",
   nav_drawings: "الرسومات",
   nav_image_studio: "استوديو الصور",
+  nav_ai_group: "الذكاء",
+  nav_media: "الوسائط",
 
   // Home
   home_tagline: "نظام التشغيل المعماري الأقوى بالذكاء الاصطناعي.",
@@ -313,6 +315,8 @@ const EN: typeof AR = {
   nav_video_studio: "Video Studio",
   nav_drawings: "Drawings",
   nav_image_studio: "Image Studio",
+  nav_ai_group: "AI",
+  nav_media: "Visual",
   home_tagline: "The Ultimate AI-Powered Architectural Operating System.",
   home_subtitle: "Not a tool. A living intelligence.",
   home_enter_mc: "Enter Mission Control",

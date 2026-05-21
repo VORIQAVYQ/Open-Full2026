@@ -12,6 +12,17 @@ import { motion, AnimatePresence, useReducedMotion, type Transition } from "fram
 interface NavChild { key: string; href: string; icon: React.ComponentType<any>; desc?: string }
 interface NavItem  { key: string; href?: string; icon: React.ComponentType<any>; children?: NavChild[]; badge?: string }
 
+const AI_CHILDREN: NavChild[] = [
+  { key: "nav_ai_tools",       href: "/ai-tools",       icon: Hexagon,   desc: "محادثة ذكاء متعددة النماذج" },
+  { key: "nav_live_architect", href: "/live-architect",  icon: Activity,  desc: "معماري صوتي حي بالذكاء الاصطناعي" },
+];
+
+const MEDIA_CHILDREN: NavChild[] = [
+  { key: "nav_image_studio",   href: "/image-studio",   icon: Sparkles,  desc: "توليد الصور بالذكاء الاصطناعي" },
+  { key: "nav_image_analyzer", href: "/image-analyzer",  icon: ImageIcon, desc: "تحليل الصور المعمارية" },
+  { key: "nav_video_studio",   href: "/video-studio",   icon: Video,     desc: "استوديو الفيديو المعماري" },
+];
+
 const ENGINEERING_CHILDREN: NavChild[] = [
   { key: "nav_structural",           href: "/structural",           icon: Calculator,    desc: "تحليل الإنشائي بالذكاء الاصطناعي" },
   { key: "nav_reinforcement_viewer", href: "/reinforcement-viewer", icon: Layers,        desc: "عارض التسليح ثلاثي الأبعاد" },
@@ -22,13 +33,10 @@ const ENGINEERING_CHILDREN: NavChild[] = [
 ];
 
 const NAV_ITEMS: NavItem[] = [
-  { key: "nav_ai_tools",       href: "/ai-tools",       icon: Hexagon },
-  { key: "nav_live_architect", href: "/live-architect",  icon: Activity },
-  { key: "nav_image_studio",   href: "/image-studio",   icon: Sparkles },
-  { key: "nav_image_analyzer", href: "/image-analyzer",  icon: ImageIcon },
-  { key: "nav_engineering",    icon: Wrench,             children: ENGINEERING_CHILDREN },
-  { key: "nav_video_studio",   href: "/video-studio",   icon: Video },
-  { key: "nav_projects",       href: "/projects",        icon: LayoutTemplate },
+  { key: "nav_ai_group",   icon: Hexagon,        children: AI_CHILDREN },
+  { key: "nav_media",      icon: Sparkles,       children: MEDIA_CHILDREN },
+  { key: "nav_engineering", icon: Wrench,        children: ENGINEERING_CHILDREN },
+  { key: "nav_projects",   href: "/projects",    icon: LayoutTemplate },
 ];
 
 const spring: Transition = { type: "spring", stiffness: 380, damping: 30 };
