@@ -21,6 +21,7 @@ import LispGenerator from "@/pages/LispGenerator";
 import Boq from "@/pages/Boq";
 import ReinforcementViewer from "@/pages/ReinforcementViewer";
 import DwgViewer from "@/pages/DwgViewer";
+import DwgConverter from "@/pages/DwgConverter";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
@@ -49,6 +50,7 @@ function Router() {
       <Route path="/boq" component={Boq} />
       <Route path="/reinforcement-viewer" component={ReinforcementViewer} />
       <Route path="/dwg-viewer" component={DwgViewer} />
+      <Route path="/dwg-converter" component={DwgConverter} />
       <Route path="/settings" component={Settings} />
       <Route component={NotFound} />
     </Switch>
